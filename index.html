@@ -1127,20 +1127,29 @@
 
     var last = window.scrollY;
     var hidden = false;
+    var acc = 0;
+    function hideHeader() { hdr.style.transform = 'translateY(-100%)'; }
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
-      if (openState) { showHeader(); last = y; return; }
-      if (y <= 90) {
+      if (openState) { showHeader(); last = y; acc = 0; return; }
+      var d = y - last;
+      last = y;
+      if (!d) return;
+      if ((d > 0 && acc < 0) || (d < 0 && acc > 0)) acc = 0;
+      acc += d;
+      if (y <= 80) {
         if (hidden) { showHeader(); hidden = false; }
-      } else if (y - last > 8 && !hidden) {
-        hdr.style.transform = 'translateY(-100%)';
+        acc = 0;
+      } else if (acc >= 30 && !hidden) {
+        hideHeader();
         hidden = true;
-      } else if (last - y > 8 && hidden) {
+        acc = 0;
+      } else if (acc <= -30 && hidden) {
         showHeader();
         hidden = false;
+        acc = 0;
       }
       if (y > 6) { hdr.classList.add('shadow-card'); } else { hdr.classList.remove('shadow-card'); }
-      last = y;
     }, { passive: true });
   })();
 </script>
