@@ -15,7 +15,7 @@
 - المدونة: `/blog/` + 5 مقالات لخدمة تنظيف المنازل (b_home.py, b_home2.py, b_home3.py). النافيجيشن والفوتر فيهم رابط المدونة.
 
 ## المتبقي
-0. مقالات (20): 5 لكل خدمة من الخدمات الأربع الباقية. القالب في `pg/bloglib.py`، والأمثلة في `pg/b_home*.py` (dict فيه slug/short/service/h1/title/desc/lead/read/img_alt/img_cap/sections/mid_h2/mid_paras/img2_alt/img2_cap/faqs/related/cta). كل مقال 6 أقسام + 11 سؤالاً عشان يوصل 1200+ كلمة، وياريت سكشن زيادة للمقالات القصيرة الموجودة (home-cleaning-before-moving, villa-day-plan, kitchen-bathroom, monthly-contract تحت 1100).
+0. مقالات (11 متبقي): marble (5) + office (5) + آخر مقال في tanks (water-taste-smell). المنجز 14: 5 home + 5 sofa + 4 tanks. 5 لكل خدمة من الخدمات الأربع الباقية. القالب في `pg/bloglib.py`، والأمثلة في `pg/b_home*.py` (dict فيه slug/short/service/h1/title/desc/lead/read/img_alt/img_cap/sections/mid_h2/mid_paras/img2_alt/img2_cap/faqs/related/cta). كل مقال 7 أقسام + 11 سؤالاً، لأن 6 أقسام تعطي ~950-1050 كلمة فقط — لازم سكشن سابع وأجوبة أسئلة أطول (3 جمل) للوصول إلى 1200-1400، وياريت سكشن زيادة للمقالات القصيرة الموجودة (كل المقالات المنشورة الآن بين 925 و 1231 كلمة — تحتاج سكشن إضافي في كل مقال للوصول إلى 1200+).
 1. أحياء (0 متبقي) — خلصت. al-rammal, al-naseem, al-khalidiyyah, tuwaiq, dhahrat-labn, al-munsiyah, al-uraija, al-dar-al-baida, al-shifa, al-manar, al-aziziyah, badr, al-olaya, al-malaz, al-faisaliyah, al-murabba (19 فعلياً — راجع registry.py مقابل الموجود).
    - القالب: 6 أقسام × 3 فقرات (~60 كلمة للفقرة) + 11-12 سؤالاً → 1200-1400 كلمة.
 2. مدونة: `/blog/` + 25 مقالاً (5 لكل خدمة) 1200-1500 كلمة + 10-15 سؤالاً + صورتان، وحلقة روابط مغلقة: المقالات ↔ صفحة الخدمة ↔ المقالات.
