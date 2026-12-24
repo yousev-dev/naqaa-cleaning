@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome-stable', headless: 'new', args: ['--no-sandbox','--font-render-hinting=none'] });
+const p = await b.newPage();
+await p.setViewport({ width:1440, height:900, deviceScaleFactor:2 });
+await p.goto('file:///workspace/naqaa-site/index.html', { waitUntil:'networkidle0' });
+await p.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager'));
+await new Promise(r=>setTimeout(r,400));
+const cards = await p.$$('.svc2');
+await cards[4].screenshot({ path:'/downloads/one-card.png' });
+await cards[7].screenshot({ path:'/downloads/one-card-office.png' });
+console.log('done');
+await b.close();

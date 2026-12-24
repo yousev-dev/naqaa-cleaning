@@ -97,6 +97,23 @@
   .svc-more { @apply text-[12px] font-600 text-ink2 transition hover:text-brand; }
 
   /* offer card */
+  /* card 2: photo inset + icon by title + six facts + primary + text link */
+  .svc2 { @apply flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition duration-200 hover:shadow-card; }
+  .svc2-photo { @apply m-2.5 mb-0 block overflow-hidden rounded-xl; }
+  .svc2-photo img { @apply h-[170px] w-full object-cover transition duration-300 lg:h-[190px]; }
+  .svc2:hover .svc2-photo img { @apply scale-[1.02]; }
+  .svc2-body { @apply flex flex-1 flex-col p-4 pt-3.5; }
+  .svc2-head { @apply flex items-start gap-2.5; }
+  .svc2-ico { @apply flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brandlight text-[17px] text-brand; }
+  .svc2-title { @apply text-[16px] font-700 leading-7; }
+  .svc2-desc { @apply mt-1.5 text-[13px] leading-6 text-ink2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .svc2-meta { @apply mt-3 grid grid-cols-2 gap-x-2 gap-y-2 border-y border-line py-2.5 text-[11.5px] font-500 text-ink2; }
+  .svc2-meta li { @apply flex items-center gap-1 whitespace-nowrap; }
+  .svc2-meta .ico { @apply flex-none text-[13px] text-brand; }
+  .svc2-foot { @apply mt-3 flex items-center gap-3; }
+  .svc2-cta { @apply h-10 flex-1 rounded-xl bg-brand text-[13.5px] font-700 text-white transition hover:bg-branddark; }
+  .svc2-more { @apply inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] font-600 text-brand; }
+  .svc2-more .ico { @apply text-[13px]; }
   .offer { @apply relative flex flex-col rounded-2xl border border-line bg-white p-5 shadow-card; }
   .offer-hi { @apply border-branddeep bg-branddeep text-white; }
   .offer-list li { @apply flex gap-2 text-[13px] leading-6; }
