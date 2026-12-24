@@ -30,6 +30,12 @@ for name in DIST_MODULES:
         distlib.render(D)
         print('district', D['slug'])
 
+import faqfix
+faqfix.main()
+
+import linkarticles
+print('articles linked')
+
 import hub
 hub.build_hub()
 print('hub built')

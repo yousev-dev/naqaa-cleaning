@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome-stable', headless: 'new', args: ['--no-sandbox','--font-render-hinting=none'] });
+let p = await b.newPage();
+await p.setViewport({ width:1440, height:1000, deviceScaleFactor:1 });
+await p.goto('file:///workspace/naqaa-site/dist-1.html', { waitUntil:'networkidle0' });
+await new Promise(r=>setTimeout(r,400));
+await (await p.$('#districts')).screenshot({ path:'/downloads/dist-1-a.png' });
+await (await p.$('#about')).screenshot({ path:'/downloads/dist-1-b.png' });
+await p.close();
+p = await b.newPage();
+await p.setViewport({ width:390, height:844, deviceScaleFactor:2, isMobile:true });
+await p.goto('file:///workspace/naqaa-site/dist-1.html', { waitUntil:'networkidle0' });
+await new Promise(r=>setTimeout(r,400));
+await (await p.$('#districts')).screenshot({ path:'/downloads/dist-1-mobile-a.png' });
+await (await p.$('#about')).screenshot({ path:'/downloads/dist-1-mobile-b.png' });
+await b.close();
+console.log('ok');
