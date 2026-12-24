@@ -34,7 +34,25 @@ import hub
 hub.build_hub()
 print('hub built')
 
-for extra in ('blogbuild', 'staticbuild'):
+BLOG_MODULES = ['b_home', 'b_home2', 'b_home3', 'b_sofa', 'b_sofa2', 'b_sofa3', 'b_tanks', 'b_tanks2', 'b_marble', 'b_marble2', 'b_office', 'b_office2']
+try:
+    import bloglib
+    arts = []
+    for name in BLOG_MODULES:
+        try:
+            m = importlib.import_module(name)
+        except ModuleNotFoundError:
+            continue
+        for A in getattr(m, 'ALL', []):
+            bloglib.render(A)
+            arts.append(A)
+    if arts:
+        bloglib.build_index(arts)
+        print('blog articles', len(arts))
+except ModuleNotFoundError:
+    pass
+
+for extra in ('staticbuild',):
     try:
         m = importlib.import_module(extra)
         m.main()
