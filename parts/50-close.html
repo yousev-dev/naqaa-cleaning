@@ -219,6 +219,75 @@
   });
   // السنة
   document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+  // قائمة التوجل + إخفاء الهيدر عند النزول
+  (function () {
+    var hdr = document.getElementById('site-header');
+    var tg = document.getElementById('nav-toggle');
+    var dw = document.getElementById('nav-drawer');
+    if (!hdr || !tg || !dw) return;
+    var panel = dw.querySelector('[data-drawer-panel]');
+    var veil = dw.querySelector('[data-drawer-close]');
+    var openState = false;
+
+    function showHeader() { hdr.style.transform = 'translateY(0)'; }
+
+    function openDrawer() {
+      openState = true;
+      dw.classList.remove('hidden');
+      dw.setAttribute('aria-hidden', 'false');
+      tg.setAttribute('aria-expanded', 'true');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.classList.add('drawer-open');
+      showHeader();
+      requestAnimationFrame(function () {
+        panel.classList.remove('translate-x-full');
+        veil.classList.remove('opacity-0');
+      });
+    }
+    function closeDrawer() {
+      if (!openState) return;
+      openState = false;
+      panel.classList.add('translate-x-full');
+      veil.classList.add('opacity-0');
+      tg.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = '';
+      document.body.classList.remove('drawer-open');
+      window.setTimeout(function () {
+        if (openState) return;
+        dw.classList.add('hidden');
+        dw.setAttribute('aria-hidden', 'true');
+      }, 300);
+    }
+
+    tg.addEventListener('click', function () { openState ? closeDrawer() : openDrawer(); });
+    Array.prototype.forEach.call(dw.querySelectorAll('[data-drawer-close]'), function (el) {
+      el.addEventListener('click', closeDrawer);
+    });
+    Array.prototype.forEach.call(dw.querySelectorAll('a[href]'), function (el) {
+      el.addEventListener('click', closeDrawer);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1024) closeDrawer(); });
+
+    var last = window.scrollY;
+    var hidden = false;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (openState) { showHeader(); last = y; return; }
+      if (y <= 90) {
+        if (hidden) { showHeader(); hidden = false; }
+      } else if (y - last > 8 && !hidden) {
+        hdr.style.transform = 'translateY(-100%)';
+        hidden = true;
+      } else if (last - y > 8 && hidden) {
+        showHeader();
+        hidden = false;
+      }
+      if (y > 6) { hdr.classList.add('shadow-card'); } else { hdr.classList.remove('shadow-card'); }
+      last = y;
+    }, { passive: true });
+  })();
 </script>
 </body>
 </html>

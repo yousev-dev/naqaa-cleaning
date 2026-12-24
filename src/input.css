@@ -102,6 +102,29 @@
   .pricebox-v { @apply flex items-end justify-center gap-1 text-[30px] font-700 leading-none text-amberdark; }
   .pricebox-v small { @apply text-[12px] font-600 text-ink2; }
 
+
+
+  /* card legibility pass (sample on the first card) */
+  .svc-clear .svc-img { @apply h-auto aspect-[16/11]; }
+  .svc-clear .svc-ico { @apply h-11 w-11 rounded-xl bg-brand text-white shadow-lift ring-0; }
+  .svc-clear .svc-ico .ico { @apply text-[22px]; }
+  .svc-clear .svc-body { @apply p-4 pt-4; }
+  .svc-clear .svc-title { @apply text-[18px] font-700 leading-7 text-ink; }
+  .svc-clear .svc-desc { @apply mt-2 text-[13.5px] leading-[1.95] text-[#3f4d61]; }
+  .svc-clear .svc-meta { @apply mt-3.5 gap-x-5 text-[12.5px] font-500 text-[#3f4d61]; }
+  .svc-clear .svc-meta li { @apply gap-2; }
+  .svc-clear .svc-meta .ico { @apply text-[15px] text-brand; }
+  .svc-clear .svc-foot { @apply mt-4 gap-2.5 pt-3.5; }
+  .svc-clear .svc-cta { @apply min-h-[40px] rounded-lg bg-brand px-3.5 py-2.5 text-[12.5px] font-700 text-white shadow-[0_10px_22px_-14px_rgba(11,95,165,.95)]; }
+  .svc-clear .svc-cta:hover { @apply bg-branddark; }
+  .svc-clear .svc:hover .svc-cta { background: #094a80; color: #fff; }
+  .svc-clear .svc-more { @apply inline-flex min-h-[40px] items-center rounded-lg border border-line px-3.5 py-2.5 text-[12.5px] font-600 text-ink2 transition hover:border-brand hover:text-brand; }
+
+  /* nav drawer */
+  body.drawer-open .mbar, body.drawer-open .float-pair { display: none; }
+  .drawer-link { @apply flex items-center justify-between gap-3 rounded-xl px-3 py-3.5 text-[15px] font-600 text-ink transition hover:bg-brandlight hover:text-brand; }
+  .drawer-link + .drawer-link { @apply border-t border-line/70; }
+
   /* sticky contact */
   .float-pair { @apply fixed bottom-5 left-5 z-50 hidden flex-col gap-2.5 lg:flex; }
   .fab { @apply flex h-12 w-12 items-center justify-center rounded-full text-[22px] text-white shadow-lift transition hover:scale-105; }
