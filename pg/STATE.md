@@ -7,11 +7,11 @@
 - النشر: `git push git@github.com:yousev-dev/naqaa-cleaning.git HEAD:refs/heads/main` (الريموت غير مضبوط، لازم الرابط الكامل). Vercel ينشر تلقائياً بعد ~45 ثانية.
 
 ## تم
-- الرئيسية (مقفلة التصميم) + 6 صفحات خدمات (`/services/` + 5 خدمات) + `/districts/` hub + 6 صفحات أحياء: al-malqa, al-narjis, hittin, al-sahafah, al-yasmin, al-aqiq.
+- الرئيسية (مقفلة التصميم) + 6 صفحات خدمات (`/services/` + 5 خدمات) + `/districts/` hub + 8 صفحات أحياء: al-malqa, al-narjis, hittin, al-sahafah, al-yasmin, al-aqiq, al-wadi, qurtubah.
 - نافيجيشن: الهيدر 6 عناصر (الخدمات → /services/)، الدروار فيه الخدمات الخمس، الفوتر يشير لصفحات الخدمات. كروت الهوم الثمانية تشير لصفحات الخدمات.
 
 ## المتبقي
-1. أحياء (18): al-wadi, qurtubah, al-hamra, al-rammal, al-naseem, al-khalidiyyah, tuwaiq, dhahrat-labn, al-munsiyah, al-uraija, al-dar-al-baida, al-shifa, al-manar, al-aziziyah, badr, al-olaya, al-malaz, al-faisaliyah, al-murabba (19 فعلياً — راجع registry.py مقابل الموجود).
+1. أحياء (16): al-hamra, al-rammal, al-naseem, al-khalidiyyah, tuwaiq, dhahrat-labn, al-munsiyah, al-uraija, al-dar-al-baida, al-shifa, al-manar, al-aziziyah, badr, al-olaya, al-malaz, al-faisaliyah, al-murabba (19 فعلياً — راجع registry.py مقابل الموجود).
    - القالب: 6 أقسام × 3 فقرات (~60 كلمة للفقرة) + 11-12 سؤالاً → 1200-1400 كلمة.
 2. مدونة: `/blog/` + 25 مقالاً (5 لكل خدمة) 1200-1500 كلمة + 10-15 سؤالاً + صورتان، وحلقة روابط مغلقة: المقالات ↔ صفحة الخدمة ↔ المقالات.
 3. صفحات: `/about/`, `/contact/`, `/privacy/`, `/terms/` + `robots.txt` + `sitemap.xml`.
