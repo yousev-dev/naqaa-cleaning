@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./index.html', './hero-b.html', './parts/*.html'],
+  content: ['./index.html', './hero-b.html', './card-*.html', './font-*.html', './parts/*.html'],
   theme: {
     extend: {
       colors: {
