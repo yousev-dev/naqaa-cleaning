@@ -23,16 +23,17 @@ def take(bucket, n=1):
     pool = IM.BUCKETS[bucket]
     out = []
     for f in pool:
-        if f in _used:
-            continue
-        _used.add(f); out.append(f)
-        if len(out) == n:
-            break
-    if len(out) < n:
-        for f in IM.ALL:
-            if f not in _used:
-                _used.add(f); out.append(f)
-                if len(out) == n: break
+        if f not in _used and f not in out:
+            _used.add(f); out.append(f)
+            if len(out) == n:
+                return out
+    for f in pool + IM.ALL:
+        if f not in out:
+            out.append(f)
+            if len(out) == n:
+                return out
+    while len(out) < n:
+        out.append(pool[0])
     return out
 
 def photo(slug, f, alt, caption=None, h='h-[300px] sm:h-[400px]', eager=False):
