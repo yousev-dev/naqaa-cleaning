@@ -28,7 +28,7 @@ def render(A):
     for k, sec in enumerate(A['sections']):
         h2, paras = sec[0], sec[1]
         items = sec[2] if len(sec) > 2 else None
-        block = '<div class="wrap">%s%s%s</div>' % ('<h2 class="h2 mt-2">%s</h2>' % h2, S.paras(paras, cls='mt-3 text-[13.5px] leading-8 text-ink2'), (S.ul(items) if items else ''))
+        block = '<div class="wrap">%s%s%s</div>' % ('<h2 class="h2 mt-2">%s</h2>' % h2, S.paras(paras, cls='mt-3 text-[13.5px] leading-8 text-ink2'), (S.plain_ul(items, cls='mt-4 space-y-2 text-[13px] leading-7 text-ink2') if items else ''))
         body += S.sec(block, bg=('bg-sand' if k % 2 == 1 else ''))
     body += S.sec('<div class="wrap grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-12"><div>%s%s</div>%s</div>' % (
         '<h2 class="h2 mt-2">%s</h2>' % A['mid_h2'], S.paras(A['mid_paras'], cls='mt-3 text-[13.5px] leading-8 text-ink2'),
@@ -39,7 +39,7 @@ def render(A):
     except Exception:
         ex = None
     if ex:
-        body += S.sec('<div class="wrap">%s%s%s</div>' % ('<h2 class="h2 mt-2">%s</h2>' % ex[0], S.paras(ex[1], cls='mt-3 text-[13.5px] leading-8 text-ink2'), S.ul(ex[2])), bg='bg-sand')
+        body += S.sec('<div class="wrap">%s%s%s</div>' % ('<h2 class="h2 mt-2">%s</h2>' % ex[0], S.paras(ex[1], cls='mt-3 text-[13.5px] leading-8 text-ink2'), S.plain_ul(ex[2], cls='mt-4 space-y-2 text-[13px] leading-7 text-ink2')), bg='bg-sand')
     try:
         import extras2
         e2 = extras2.E2.get(A['slug'])
