@@ -17,7 +17,7 @@ module.exports = {
         wadark: '#178a43',
         line: '#e3e9f0',
       },
-      fontFamily: { sans: ['"Plex Arabic"', 'system-ui', 'sans-serif'] },
+      fontFamily: { sans: ['Tajawal', 'system-ui', 'sans-serif'] },
       fontWeight: { 400: '400', 500: '500', 600: '600', 700: '700' },
       maxWidth: { page: '1220px' },
       boxShadow: {

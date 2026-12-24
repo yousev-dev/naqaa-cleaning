@@ -2,13 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-latin-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-latin-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
 
 @layer base {
   html { scroll-behavior: smooth; }
@@ -119,6 +121,50 @@
   .svc-clear .svc-cta:hover { @apply bg-branddark; }
   .svc-clear .svc:hover .svc-cta { background: #094a80; color: #fff; }
   .svc-clear .svc-more { @apply inline-flex min-h-[40px] items-center rounded-lg border border-line px-3.5 py-2.5 text-[12.5px] font-600 text-ink2 transition hover:border-brand hover:text-brand; }
+
+
+  /* hero fills the first screen (topbar 36 + header 69 = 105) */
+  .hero-full { display: flex; flex-direction: column; min-height: calc(100vh - 105px - 61px); min-height: calc(100svh - 105px - 61px); }
+  @media (min-width: 1024px) { .hero-full { min-height: calc(100vh - 105px); min-height: calc(100svh - 105px); } }
+  .hero-stage { flex: 1 1 auto; min-height: 300px; }
+  .hero-form { margin-top: -34px; }
+  .hero-tile { @apply flex flex-col items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.07] p-2.5 text-center text-white sm:flex-row sm:gap-3 sm:p-3.5 sm:text-right; }
+  .hero-tile p { @apply text-[10.5px] font-600 leading-tight sm:text-[12px]; }
+  .hero-tile-ico { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[15px] text-amber sm:h-9 sm:w-9 sm:text-[16px]; }
+
+  @media (max-height: 780px) {
+    .hero-full { min-height: calc(100vh - 105px - 61px); min-height: calc(100svh - 105px - 61px); }
+    @media (min-width: 1024px) { .hero-full { min-height: calc(100vh - 105px); min-height: calc(100svh - 105px); } }
+    .hero-stage { min-height: 250px; }
+    .hero-full .hero-title { text-shadow: 0 2px 16px rgba(7,47,82,.55); }
+  .hero-full .hero-bullets { text-shadow: 0 1px 8px rgba(7,47,82,.75); }
+  .hero-title { font-size: 23px; }
+    .hero-bullets { margin-top: 10px; font-size: 12px; }
+    .hero-form { margin-top: -26px; padding: 14px; gap: 10px; }
+    .hero-tile { padding: 8px; }
+  }
+  @media (max-height: 700px) {
+    .hero-stage { min-height: 172px; }
+    .hero-stage .wrap { padding-top: 12px; }
+    .hero-form { margin-top: 0; }
+    .hero-form-head { display: none; }
+    .hero-tiles { margin-top: 8px; }
+    .hero-tile { flex-direction: row; align-items: center; justify-content: center; padding: 5px; gap: 4px; }
+    .hero-tile-ico { height: 24px; width: 24px; font-size: 12px; flex: none; }
+    .hero-form { padding: 8px; gap: 6px; }
+    .hero-form .field { padding-top: 6px; padding-bottom: 6px; font-size: 12.5px; }
+    .hero-form .label { margin-bottom: 2px; font-size: 10px; }
+    .hero-form .btn { height: 34px; font-size: 13px; }
+    .hero-badge { margin-bottom: 2px; }
+    .hero-dock .wrap { padding-bottom: 8px; }
+    .hero-full .hero-title { font-size: 19px; line-height: 1.24; }
+    .hero-full .hero-bullets { font-size: 11.5px; gap-y: 5px; }
+    .hero-veil { background: linear-gradient(to bottom, rgba(7,47,82,.93) 0%, rgba(7,47,82,.80) 46%, rgba(7,47,82,.34) 82%, rgba(7,47,82,.62) 100%) !important; }
+    .hero-badge { font-size: 11px; padding: 4px 8px; }
+    .hero-bullets { gap-y: 4px; font-size: 11px; margin-top: 8px; }
+    .hero-bullets .ico { font-size: 13px; }
+    .hero-tile p { font-size: 9.5px; }
+  }
 
   /* nav drawer */
   body.drawer-open .mbar, body.drawer-open .float-pair { display: none; }

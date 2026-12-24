@@ -6,7 +6,7 @@
 - `index.html` الصفحة الرئيسية.
 - `src/input.css` مصدر Tailwind (الخطوط والألوان والكلاسات المشتركة).
 - `assets/css/tailwind.css` ناتج البناء، هو الملف الذي يُحمّل من الصفحة.
-- `assets/fonts/` خط IBM Plex Sans Arabic (عربي + لاتيني)، مستضاف محلياً.
+- `assets/fonts/` خط Tajawal (عربي + لاتيني)، مستضاف محلياً.
 - `shot.mjs` سكربت سكرين شوت كامل الصفحة (1440 و390).
 
 ## أوامر

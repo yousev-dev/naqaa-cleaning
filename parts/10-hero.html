@@ -1,16 +1,16 @@
-<!-- ===== الهيرو المعتمد (الخيار B): شريط صورة كامل + بطاقة طلب عائمة + شريط ثقة كحلي ===== -->
-<section class="bg-branddeep">
-  <div class="relative">
-    <img src="assets/photos/p7.jpg" width="1800" height="1200" alt="صالة معيشة نظيفة في فيلا بالرياض" class="h-[380px] w-full object-cover sm:h-[420px] lg:h-[440px]">
-    <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,47,82,.94) 0%, rgba(7,47,82,.62) 52%, rgba(7,47,82,.22) 100%)"></div>
-    <div class="absolute inset-x-0 bottom-0">
-      <div class="wrap pb-6 lg:pb-8">
-        <span class="badge bg-white/15 text-white"><svg class="ico text-[14px] text-amber"><use href="#i-spark"/></svg>معاينة مجانية · عرض سعر بدون التزام</span>
-        <h1 class="mt-3 max-w-[820px] text-[30px] font-700 leading-[1.25] text-white sm:text-[42px] lg:text-[46px]">
+<!-- ===== الهيرو المعتمد (الخيار B): شريط صورة كامل بارتفاع الشاشة + بطاقة طلب في الأسفل + شريط ثقة كحلي ===== -->
+<section class="hero-full bg-branddeep">
+  <div class="hero-stage relative overflow-hidden">
+    <img src="assets/photos/p7.jpg" width="1800" height="1200" alt="صالة معيشة نظيفة في فيلا بالرياض" class="absolute inset-0 h-full w-full object-cover">
+    <div class="hero-veil absolute inset-0" style="background:linear-gradient(to bottom, rgba(7,47,82,.92) 0%, rgba(7,47,82,.72) 36%, rgba(7,47,82,.32) 70%, rgba(7,47,82,.58) 100%)"></div>
+    <div class="relative z-[2] flex h-full items-start">
+      <div class="wrap pt-8 sm:pt-10 lg:pt-14">
+        <span class="hero-badge badge bg-white/15 text-white"><svg class="ico text-[14px] text-amber"><use href="#i-spark"/></svg>معاينة مجانية · عرض سعر بدون التزام</span>
+        <h1 class="hero-title mt-3 max-w-[820px] text-[26px] font-700 leading-[1.25] text-white sm:text-[42px] lg:text-[46px]">
           شركة تنظيف بالرياض<br>
           <span class="text-[#8fc4f0]">تنظيف منازل وفلل بمعايير فندقية</span>
         </h1>
-        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/85">
+        <ul class="hero-bullets mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-[12.5px] text-white/85 sm:mt-4 sm:text-[13px]">
           <li class="flex items-center gap-2"><svg class="ico text-[15px] text-amber"><use href="#i-check"/></svg>معاينة قبل التنفيذ</li>
           <li class="flex items-center gap-2"><svg class="ico text-[15px] text-amber"><use href="#i-check"/></svg>سعر ثابت قبل البدء</li>
           <li class="flex items-center gap-2"><svg class="ico text-[15px] text-amber"><use href="#i-check"/></svg>ضمان على الخدمة</li>
@@ -20,38 +20,40 @@
     </div>
   </div>
 
-  <div class="wrap pb-10 lg:pb-12">
-    <form class="card -mt-2 grid gap-4 p-5 shadow-panel lg:p-6" action="#" method="post" data-form="quick">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <p class="text-[15px] font-700">اطلب عرض سعرك في دقيقة</p>
-        <p class="text-[12px] text-ink2">نرد على واتساب، والسعر يُتفق عليه قبل الزيارة</p>
-      </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
-        <div class="min-w-0">
-          <label class="label" for="b-name">1 · الاسم</label>
-          <input class="field" id="b-name" name="name" type="text" placeholder="اسمك" required>
+  <div class="hero-dock relative z-[3]">
+    <div class="wrap pb-6 lg:pb-8">
+      <form class="card hero-form grid gap-3.5 p-4 shadow-panel lg:gap-4 lg:p-5" action="#" method="post" data-form="quick">
+        <div class="hero-form-head flex flex-wrap items-center justify-between gap-2">
+          <p class="text-[15px] font-700">اطلب عرض سعرك في دقيقة</p>
+          <p class="text-[12px] text-ink2">نرد على واتساب، والسعر يُتفق عليه قبل الزيارة</p>
         </div>
-        <div class="min-w-0">
-          <label class="label" for="b-phone">2 · الجوال</label>
-          <input class="field" id="b-phone" name="phone" type="tel" placeholder="05X XXX XXXX" dir="ltr" inputmode="tel" required>
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+          <div class="min-w-0">
+            <label class="label" for="b-name">1 · الاسم</label>
+            <input class="field" id="b-name" name="name" type="text" placeholder="اسمك" required>
+          </div>
+          <div class="min-w-0">
+            <label class="label" for="b-phone">2 · الجوال</label>
+            <input class="field" id="b-phone" name="phone" type="tel" placeholder="05X XXX XXXX" dir="ltr" inputmode="tel" required>
+          </div>
+          <div class="col-span-2 min-w-0 lg:col-span-1">
+            <label class="label" for="b-service">3 · الخدمة</label>
+            <select class="field" id="b-service" name="service" required>
+              <option>تنظيف منازل وشقق</option><option>تنظيف فلل وقصور</option><option>تنظيف كنب ومجالس</option>
+              <option>غسيل سجاد وموكيت</option><option>تنظيف خزانات المياه</option><option>تنظيف وصيانة المسابح</option>
+              <option>جلي وتلميع الرخام</option><option>تنظيف واجهات المباني</option><option>تنظيف مكاتب وشركات</option><option>مكافحة الحشرات</option>
+            </select>
+          </div>
+          <button type="submit" class="btn col-span-2 h-[42px] w-full lg:col-span-1 lg:w-auto">اطلب عرض السعر</button>
         </div>
-        <div class="min-w-0">
-          <label class="label" for="b-service">3 · الخدمة</label>
-          <select class="field" id="b-service" name="service" required>
-            <option>تنظيف منازل وشقق</option><option>تنظيف فلل وقصور</option><option>تنظيف كنب ومجالس</option>
-            <option>غسيل سجاد وموكيت</option><option>تنظيف خزانات المياه</option><option>تنظيف وصيانة المسابح</option>
-            <option>جلي وتلميع الرخام</option><option>تنظيف واجهات المباني</option><option>تنظيف مكاتب وشركات</option><option>مكافحة الحشرات</option>
-          </select>
-        </div>
-        <button type="submit" class="btn h-[42px] w-full lg:w-auto">اطلب عرض السعر</button>
-      </div>
-      <p class="hidden text-[13px] text-brand" data-form-note>تم استلام طلبك، وسنتواصل معك على الرقم المدخل.</p>
-    </form>
+        <p class="hidden text-[13px] text-brand" data-form-note>تم استلام طلبك، وسنتواصل معك على الرقم المدخل.</p>
+      </form>
 
-    <div class="mt-4 grid gap-3 sm:grid-cols-3">
-      <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] p-3.5 text-white"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber"><svg class="ico"><use href="#i-shield"/></svg></span><p class="text-[12px] font-600">ضمان مكتوب على الخدمة</p></div>
-      <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] p-3.5 text-white"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber"><svg class="ico"><use href="#i-clock"/></svg></span><p class="text-[12px] font-600">مواعيد صباحية ومسائية</p></div>
-      <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] p-3.5 text-white"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-amber"><svg class="ico"><use href="#i-receipt"/></svg></span><p class="text-[12px] font-600">فاتورة ضريبية وعقود</p></div>
+      <div class="hero-tiles mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
+        <div class="hero-tile"><span class="hero-tile-ico"><svg class="ico"><use href="#i-shield"/></svg></span><p>ضمان مكتوب على الخدمة</p></div>
+        <div class="hero-tile"><span class="hero-tile-ico"><svg class="ico"><use href="#i-clock"/></svg></span><p>مواعيد صباحية ومسائية</p></div>
+        <div class="hero-tile"><span class="hero-tile-ico"><svg class="ico"><use href="#i-receipt"/></svg></span><p>فاتورة ضريبية وعقود</p></div>
+      </div>
     </div>
   </div>
 </section>
