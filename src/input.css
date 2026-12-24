@@ -116,10 +116,28 @@
   .svc2-more .ico { @apply text-[13px]; }
   .offer { @apply relative flex flex-col rounded-2xl border border-line bg-white p-5 shadow-card; }
   .offer-hi { @apply border-branddeep bg-branddeep text-white; }
-  .offer-list li { @apply flex gap-2 text-[13px] leading-6; }
-  .pricebox { @apply mt-4 rounded-xl border border-dashed border-amber/70 bg-amber/5 px-3 py-3 text-center; }
-  .pricebox-v { @apply flex items-end justify-center gap-1 text-[30px] font-700 leading-none text-amberdark; }
+  .offer-badge { @apply absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber px-3 py-1 text-[11px] font-700 text-white shadow-card; }
+  .offer-top { @apply flex items-start gap-3; }
+  .offer-kicker { @apply text-[11px] font-700 tracking-[0.1em] text-ink2; }
+  .offer-kicker-hi { @apply text-white/60; }
+  .offer-title { @apply text-[17px] font-700 leading-6; }
+  .ico-badge-hi { @apply bg-white/10 text-white; }
+  .pricebox { @apply mt-4 rounded-xl border border-line bg-sand px-3 py-3 text-center; }
+  .offer-hi .pricebox { @apply border-white/15 bg-white/[.06]; }
+  .pricebox-l { @apply text-[11px] font-600 text-ink2; }
+  .offer-hi .pricebox-l { @apply text-white/70; }
+  .pricebox-v { @apply mt-1 flex items-end justify-center gap-1 text-[30px] font-700 leading-none text-amberdark; }
+  .offer-hi .pricebox-v { @apply text-amber; }
   .pricebox-v small { @apply text-[12px] font-600 text-ink2; }
+  .offer-hi .pricebox-v small { @apply text-white/70; }
+  .pricebox-n { @apply mt-1 text-[11px] text-ink2; }
+  .offer-hi .pricebox-n { @apply text-white/70; }
+  .offer-list { @apply mt-4 grid gap-2.5 text-[13px] leading-6 text-ink2; }
+  .offer-list li { @apply flex items-start gap-2; }
+  .offer-list .ico { @apply mt-1 flex-none text-[14px] text-amber; }
+  .offer-hi .offer-list { @apply text-white/80; }
+  .offer-foot { @apply mt-auto grid gap-2 pt-5; }
+  .offer-btn { @apply h-11 w-full py-0; }
 
 
 

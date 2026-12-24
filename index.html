@@ -407,77 +407,87 @@
     <div class="mx-auto max-w-[660px] text-center">
       <p class="eyebrow eyebrow-c">الباقات</p>
       <h2 class="h2 mt-2">باقات جاهزة توفّر عليك التنسيق</h2>
-      <p class="sub">السعر النهائي يتحدد حسب المساحة وحالة المكان، والباقة تشمل المواد والمعدات. اطلب معاينة مجانية قبل الحجز.</p>
+      <p class="sub mx-auto max-w-[520px]" style="text-wrap:balance">السعر النهائي يتحدد حسب المساحة وحالة المكان، والباقة تشمل المواد والمعدات. اطلب معاينة مجانية قبل الحجز.</p>
     </div>
 
-    <div class="mt-10 grid items-start gap-5 lg:grid-cols-3">
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+
       <article class="offer">
-        <div class="flex items-start gap-3">
+        <div class="offer-top">
           <span class="ico-badge"><svg class="ico"><use href="#i-home"/></svg></span>
-          <div><p class="text-[11px] font-700 tracking-[0.1em] text-ink2">باقة</p><h3 class="text-[17px] font-700">تنظيف المنزل الشامل</h3></div>
+          <div class="min-w-0">
+            <p class="offer-kicker">باقة</p>
+            <h3 class="offer-title">تنظيف المنزل الشامل</h3>
+          </div>
         </div>
         <div class="pricebox">
-          <p class="text-[11px] font-600 text-ink2">تبدأ من</p>
+          <p class="pricebox-l">تبدأ من</p>
           <!-- TODO: السعر الحقيقي -->
           <p class="pricebox-v"><span>350</span><small>ريال</small></p>
-          <p class="mt-1 text-[11px] text-ink2">شامل المواد والمعدات · شقة حتى 150م</p>
+          <p class="pricebox-n">شامل المواد والمعدات · شقة حتى 150م</p>
         </div>
-        <ul class="offer-list mt-4 flex-1 space-y-2 text-ink2">
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>تنظيف الغرف والصالات والأثاث من الخارج</li>
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>إزالة الدهون من المطبخ وتنظيف الحمامات</li>
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>مسح الأسطح والمداخل والدرج والزجاج الداخلي</li>
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>مراجعة النتيجة معك قبل المغادرة</li>
+        <ul class="offer-list">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>تنظيف الغرف والصالات والأثاث من الخارج</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>إزالة الدهون من المطبخ وتنظيف الحمامات</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>مسح الأسطح والمداخل والدرج والزجاج الداخلي</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>مراجعة النتيجة معك قبل المغادرة</span></li>
         </ul>
-        <div class="mt-5 grid gap-2">
-          <a href="#request" class="btn btn-sm">اطلب الباقة</a>
-          <a href="https://wa.me/9665XXXXXXXX" class="btn-quiet btn-sm"><svg class="ico text-[16px] text-wa"><use href="#i-wa"/></svg>استفسار واتساب</a>
+        <div class="offer-foot">
+          <a href="#request" class="btn offer-btn">اطلب الباقة</a>
+          <a href="https://wa.me/9665XXXXXXXX" class="btn-quiet offer-btn"><svg class="ico text-[16px] text-wa"><use href="#i-wa"/></svg>استفسار واتساب</a>
         </div>
       </article>
 
-      <article class="offer offer-hi lg:-mt-3 lg:pb-6">
-        <span class="absolute -top-3 right-5 rounded-full bg-amber px-3 py-1 text-[11px] font-700 text-white shadow-card">الأكثر طلباً</span>
-        <div class="flex items-start gap-3">
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[20px] text-white"><svg class="ico"><use href="#i-sofa"/></svg></span>
-          <div><p class="text-[11px] font-700 tracking-[0.1em] text-white/60">باقة</p><h3 class="text-[17px] font-700">الكنب والمجالس بالبخار</h3></div>
+      <article class="offer offer-hi">
+        <span class="offer-badge">الأكثر طلباً</span>
+        <div class="offer-top">
+          <span class="ico-badge ico-badge-hi"><svg class="ico"><use href="#i-sofa"/></svg></span>
+          <div class="min-w-0">
+            <p class="offer-kicker offer-kicker-hi">باقة</p>
+            <h3 class="offer-title">الكنب والمجالس بالبخار</h3>
+          </div>
         </div>
-        <div class="mt-4 rounded-xl border border-dashed border-amber/70 bg-white/5 px-3 py-3 text-center">
-          <p class="text-[11px] font-600 text-white/70">تبدأ من</p>
+        <div class="pricebox">
+          <p class="pricebox-l">تبدأ من</p>
           <!-- TODO: السعر الحقيقي -->
-          <p class="pricebox-v text-amber"><span>35</span><small class="text-white/70">ريال / مقعد</small></p>
-          <p class="mt-1 text-[11px] text-white/70">طقم 6 مقاعد + مسند · إزالة بقع وتعطير</p>
+          <p class="pricebox-v"><span>35</span><small>ريال / مقعد</small></p>
+          <p class="pricebox-n">طقم 6 مقاعد + مسند · إزالة بقع وتعطير</p>
         </div>
-        <ul class="offer-list mt-4 flex-1 space-y-2 text-white/80">
-          <li><svg class="ico mt-1 text-[14px] text-amber"><use href="#i-check"/></svg>غسيل الكنب والمجالس بالبخار والشفط</li>
-          <li><svg class="ico mt-1 text-[14px] text-amber"><use href="#i-check"/></svg>معالجة البقع والروائح والغبار العميق</li>
-          <li><svg class="ico mt-1 text-[14px] text-amber"><use href="#i-check"/></svg>تنظيف الستائر في مكانها عند الطلب</li>
-          <li><svg class="ico mt-1 text-[14px] text-amber"><use href="#i-check"/></svg>تجفيف سريع قبل المغادرة</li>
+        <ul class="offer-list">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>غسيل الكنب والمجالس بالبخار والشفط</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>معالجة البقع والروائح والغبار العميق</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>تنظيف الستائر في مكانها عند الطلب</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>تجفيف سريع قبل المغادرة</span></li>
         </ul>
-        <div class="mt-5 grid gap-2">
-          <a href="#request" class="btn btn-sm">اطلب الباقة</a>
-          <a href="https://wa.me/9665XXXXXXXX" class="btn-out btn-sm"><svg class="ico text-[16px]"><use href="#i-wa"/></svg>احجز على واتساب</a>
+        <div class="offer-foot">
+          <a href="#request" class="btn offer-btn">اطلب الباقة</a>
+          <a href="https://wa.me/9665XXXXXXXX" class="btn-out offer-btn"><svg class="ico text-[16px]"><use href="#i-wa"/></svg>احجز على واتساب</a>
         </div>
       </article>
 
       <article class="offer">
-        <div class="flex items-start gap-3">
+        <div class="offer-top">
           <span class="ico-badge"><svg class="ico"><use href="#i-pool"/></svg></span>
-          <div><p class="text-[11px] font-700 tracking-[0.1em] text-ink2">باقة</p><h3 class="text-[17px] font-700">الخزانات والمسابح</h3></div>
+          <div class="min-w-0">
+            <p class="offer-kicker">باقة</p>
+            <h3 class="offer-title">الخزانات والمسابح</h3>
+          </div>
         </div>
         <div class="pricebox">
-          <p class="text-[11px] font-600 text-ink2">تبدأ من</p>
+          <p class="pricebox-l">تبدأ من</p>
           <!-- TODO: السعر الحقيقي -->
           <p class="pricebox-v"><span>450</span><small>ريال</small></p>
-          <p class="mt-1 text-[11px] text-ink2">غسيل وتعقيم خزان + زيارة مسبح</p>
+          <p class="pricebox-n">غسيل وتعقيم خزان + زيارة مسبح</p>
         </div>
-        <ul class="offer-list mt-4 flex-1 space-y-2 text-ink2">
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>غسيل الخزان العلوي والأرضي وتعقيمه</li>
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>فحص العزل والتسريبات وتقرير بما تم</li>
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>تنظيف المسبح ومعالجة المياه والطحالب</li>
-          <li><svg class="ico mt-1 text-[14px] text-brand"><use href="#i-check"/></svg>إمكانية تحويلها لعقد صيانة دوري</li>
+        <ul class="offer-list">
+          <li><svg class="ico"><use href="#i-check"/></svg><span>غسيل الخزان العلوي والأرضي وتعقيمه</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>فحص العزل والتسريبات وتقرير بما تم</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>تنظيف المسبح ومعالجة المياه والطحالب</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span>إمكانية تحويلها لعقد صيانة دوري</span></li>
         </ul>
-        <div class="mt-5 grid gap-2">
-          <a href="#request" class="btn btn-sm">اطلب الباقة</a>
-          <a href="https://wa.me/9665XXXXXXXX" class="btn-quiet btn-sm"><svg class="ico text-[16px] text-wa"><use href="#i-wa"/></svg>استفسار واتساب</a>
+        <div class="offer-foot">
+          <a href="#request" class="btn offer-btn">اطلب الباقة</a>
+          <a href="https://wa.me/9665XXXXXXXX" class="btn-quiet offer-btn"><svg class="ico text-[16px] text-wa"><use href="#i-wa"/></svg>استفسار واتساب</a>
         </div>
       </article>
     </div>
