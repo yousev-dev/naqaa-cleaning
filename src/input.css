@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  ::selection { background: #0b5fa5; color: #fff; }
+  :focus-visible { outline: 2px solid #ef9f0f; outline-offset: 3px; }
+  summary::-webkit-details-marker { display: none; }
+  summary { list-style: none; }
+  img { @apply bg-sand; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
+  .sec { @apply py-14 lg:py-20; }
+
+  /* type */
+  .eyebrow { @apply flex items-center gap-2 text-[12px] font-700 tracking-[0.12em] text-brand; }
+  .eyebrow::before { content: ""; @apply block h-[2px] w-6 rounded-full bg-amber; }
+  .eyebrow-c { @apply justify-center; }
+  .h1 { @apply text-[30px] font-700 leading-[1.25] sm:text-[40px] lg:text-[44px]; }
+  .h2 { @apply text-[25px] font-700 leading-[1.3] sm:text-[32px]; }
+  .h3 { @apply text-[17px] font-700 leading-7; }
+  .sub { @apply mt-3 text-[15px] leading-8 text-ink2; }
+
+  /* buttons */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-amber px-5 py-3 text-[15px] font-700 text-white shadow-[0_12px_26px_-14px_rgba(239,159,15,.95)] transition hover:bg-amberdark; }
+  .btn-blue { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-[15px] font-700 text-white transition hover:bg-branddark; }
+  .btn-wa { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-wa px-5 py-3 text-[15px] font-700 text-white transition hover:bg-wadark; }
+  .btn-out { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/45 px-5 py-3 text-[15px] font-600 text-white transition hover:bg-white/10; }
+  .btn-quiet { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-[15px] font-600 text-ink transition hover:border-brand hover:text-brand; }
+  .btn-sm { @apply px-4 py-2.5 text-[13px]; }
+
+  /* form */
+  .field { @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink2/70 focus:border-brand focus:outline-none; }
+  .label { @apply mb-1.5 block text-[12px] font-500 text-ink2; }
+
+  /* surfaces */
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
+  .tile { @apply rounded-2xl border border-line bg-white; }
+  .chip { @apply rounded-lg border border-line bg-white px-3 py-1.5 text-[13px] text-ink2 transition hover:border-brand hover:text-brand; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full bg-brandlight px-3 py-1 text-[12px] font-700 text-brand; }
+
+  /* icon */
+  .ico { @apply inline-block shrink-0; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ico-star { fill: currentColor; }
+  .ico-badge { @apply flex h-11 w-11 items-center justify-center rounded-xl bg-brandlight text-[20px] text-brand; }
+  .ico-tick { @apply flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-[11px] text-brand; }
+
+  /* hero: the transformation seam */
+  .hero { @apply relative isolate overflow-hidden bg-[#dfe8f2]; }
+  .hero-media { @apply absolute inset-0; }
+  .hero-media img { @apply absolute inset-0 h-full w-full object-cover; }
+  .hero-after { filter: saturate(1.06) brightness(1.04); }
+  .hero-before { filter: saturate(.22) brightness(.7) contrast(.9); clip-path: inset(0 calc(100% - var(--wipe, 27%)) 0 0); }
+  .hero-sweep { position: absolute; top: 0; bottom: 0; left: var(--wipe, 27%); width: 130px; background: repeating-linear-gradient(100deg, rgba(255,255,255,0) 0 14px, rgba(255,255,255,.4) 14px 16px, rgba(255,255,255,0) 16px 34px); opacity: .5; filter: blur(1.2px); }
+  .hero-scrim { @apply absolute inset-0; background: linear-gradient(to left, #ffffff 0%, rgba(255,255,255,.94) 26%, rgba(255,255,255,.55) 52%, rgba(223,232,242,.15) 78%); }
+  .hero-seam { position: absolute; top: 0; bottom: 0; left: var(--wipe, 46%); width: 3px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 12%, #fff 88%, rgba(255,255,255,0)); box-shadow: 0 0 24px 6px rgba(255,255,255,.55); }
+  .hero-seam::after { content: ""; position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; transform: translate(-50%, -50%); border-radius: 999px; background: #fff; box-shadow: 0 8px 22px -8px rgba(7,47,82,.6); }
+  .hero-seam::before { content: "↔"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); z-index: 2; font-size: 16px; color: #0b5fa5; }
+  .hero-tag { @apply absolute top-4 z-[3] rounded-full px-2.5 py-1 text-[11px] font-700; }
+
+  /* before / after slider */
+  .ba { @apply relative overflow-hidden rounded-2xl; --pos: 50%; }
+  .ba img { @apply absolute inset-0 h-full w-full object-cover; }
+  .ba-before { filter: saturate(.25) brightness(.8) contrast(.9); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; box-shadow: 0 0 16px rgba(0,0,0,.35); }
+  .ba-line::after { content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; transform: translate(-50%, -50%); border-radius: 999px; background: #fff; box-shadow: 0 6px 18px -6px rgba(0,0,0,.5); }
+  .ba-range { @apply absolute inset-0 z-[4] h-full w-full cursor-ew-resize opacity-0; }
+  .ba-tag { @apply absolute bottom-3 z-[3] rounded-md bg-ink/70 px-2 py-1 text-[11px] font-600 text-white backdrop-blur; }
+
+  /* service card */
+  .svc { @apply relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition duration-200 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lift; }
+  .svc-img { @apply relative h-40 overflow-hidden bg-sand; }
+  .svc-img img { @apply h-full w-full object-cover transition duration-500; }
+  .svc:hover .svc-img img { transform: scale(1.04); }
+  .svc-img::after { content: ""; @apply absolute inset-0; background: linear-gradient(to top, rgba(7,47,82,.28), rgba(7,47,82,0) 55%); }
+  .svc-ico { @apply absolute bottom-3 right-3 z-[2] flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[20px] text-brand shadow-card ring-1 ring-line; }
+  .svc-body { @apply flex flex-1 flex-col p-4 pt-5; }
+  .svc-meta { @apply mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[12px] text-ink2; }
+  .svc-meta li { @apply flex items-center gap-1.5; }
+  .svc-foot { @apply mt-4 flex items-center justify-between gap-2 border-t border-line pt-3; }
+  .svc-cta { @apply inline-flex items-center gap-1.5 rounded-lg bg-brandlight px-3 py-2 text-[12px] font-700 text-brand transition; }
+  .svc:hover .svc-cta { background: #0b5fa5; color: #fff; }
+  .svc-more { @apply text-[12px] font-600 text-ink2 transition hover:text-brand; }
+
+  /* offer card */
+  .offer { @apply relative flex flex-col rounded-2xl border border-line bg-white p-5 shadow-card; }
+  .offer-hi { @apply border-branddeep bg-branddeep text-white; }
+  .offer-list li { @apply flex gap-2 text-[13px] leading-6; }
+  .pricebox { @apply mt-4 rounded-xl border border-dashed border-amber/70 bg-amber/5 px-3 py-3 text-center; }
+  .pricebox-v { @apply flex items-end justify-center gap-1 text-[30px] font-700 leading-none text-amberdark; }
+  .pricebox-v small { @apply text-[12px] font-600 text-ink2; }
+
+  /* sticky contact */
+  .float-pair { @apply fixed bottom-5 left-5 z-50 hidden flex-col gap-2.5 lg:flex; }
+  .fab { @apply flex h-12 w-12 items-center justify-center rounded-full text-[22px] text-white shadow-lift transition hover:scale-105; }
+  .mbar { @apply fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 gap-1 border-t border-line bg-white/95 p-2 backdrop-blur lg:hidden; }
+}

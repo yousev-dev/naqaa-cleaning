@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome-stable', headless: 'new', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto('file:///workspace/naqaa-site/index.html', { waitUntil: 'networkidle0' });
+await p.evaluate(() => document.querySelectorAll('figure')[0].scrollIntoView({block:'center'}));
+await new Promise(r => setTimeout(r, 1200));
+const r = await p.evaluate(() => { const f=document.querySelectorAll('figure')[0]; const i=f.querySelector('img'); const fr=f.getBoundingClientRect(); const ir=i.getBoundingClientRect(); return {fig:[fr.x,fr.y,fr.width,fr.height], img:[ir.x,ir.y,ir.width,ir.height], vis:getComputedStyle(i).visibility, op:getComputedStyle(i).opacity, src:i.currentSrc.split('/').pop()}; });
+console.log(JSON.stringify(r));
+await p.screenshot({ path: '/downloads/diag-gallery.png' });
+await b.close();

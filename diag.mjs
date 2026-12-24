@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome-stable', headless: 'new', args: ['--no-sandbox'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+p.on('requestfailed', r => console.log('FAILED', r.url().split('/').pop(), r.failure()?.errorText));
+await p.goto('file:///workspace/naqaa-site/index.html', { waitUntil: 'networkidle0' });
+await p.evaluate(async () => { const s = innerHeight*0.8; for (let y=0;y<document.body.scrollHeight;y+=s){scrollTo(0,y);await new Promise(r=>setTimeout(r,80));} });
+await new Promise(r => setTimeout(r, 1200));
+const info = await p.evaluate(() => [...document.images].map(i => [i.src.split('/').pop(), i.complete, i.naturalWidth, Math.round(i.getBoundingClientRect().height)]));
+console.log(JSON.stringify(info, null, 0));
+await b.close();

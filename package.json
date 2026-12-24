@@ -1,0 +1,17 @@
+{
+  "name": "naqaa-site",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o assets/css/tailwind.css --minify",
+    "shot": "node shot.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1",
+    "tailwindcss": "^3.4.17"
+  }
+}
