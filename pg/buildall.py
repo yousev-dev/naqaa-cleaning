@@ -40,7 +40,7 @@ import hub
 hub.build_hub()
 print('hub built')
 
-BLOG_MODULES = ['b_home', 'b_home2', 'b_home3', 'b_sofa', 'b_sofa2', 'b_sofa3', 'b_tanks', 'b_tanks2', 'b_marble', 'b_marble2', 'b_office', 'b_office2']
+BLOG_MODULES = ['b_home', 'b_home2', 'b_home3', 'b_sofa', 'b_sofa2', 'b_sofa3', 'b_tanks', 'b_tanks2', 'b_marble', 'b_marble2', 'b_office', 'b_office2', 'b_mix']
 try:
     import bloglib
     arts = []
