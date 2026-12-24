@@ -33,6 +33,20 @@ def render(A):
     body += S.sec('<div class="wrap grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-12"><div>%s%s</div>%s</div>' % (
         '<h2 class="h2 mt-2">%s</h2>' % A['mid_h2'], S.paras(A['mid_paras'], cls='mt-3 text-[13.5px] leading-8 text-ink2'),
         S.photo(slug, i2, A['img2_alt'], A['img2_cap'])))
+    try:
+        import extras
+        ex = extras.EXTRAS.get(A['slug'])
+    except Exception:
+        ex = None
+    if ex:
+        body += S.sec('<div class="wrap">%s%s%s</div>' % ('<h2 class="h2 mt-2">%s</h2>' % ex[0], S.paras(ex[1], cls='mt-3 text-[13.5px] leading-8 text-ink2'), S.ul(ex[2])), bg='bg-sand')
+    try:
+        import extras2
+        e2 = extras2.E2.get(A['slug'])
+    except Exception:
+        e2 = None
+    if e2:
+        body += S.sec('<div class="wrap">%s%s</div>' % ('<h2 class="h2 mt-2">%s</h2>' % e2[0], S.paras(e2[1], cls='mt-3 text-[13.5px] leading-8 text-ink2')))
     body += S.faq_section(A['faqs'], 'أسئلة هذا المقال', 'أسئلة تُسأل مع هذا الموضوع', 'لو سؤالك خارج الموضوع، اسألنا على واتساب.')
     rel = [(t, '/blog/%s/' % s, 'i-plus') for s, t in A['related']]
     rel.append((SVC_NAME[svc], '/services/%s/' % svc, 'i-villa'))
